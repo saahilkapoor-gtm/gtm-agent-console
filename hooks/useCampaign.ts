@@ -49,7 +49,6 @@ function applyScores(text: string, accounts: Account[], playbook: PlaybookKey): 
 }
 
 function errorCopy(code: string): string {
-  if (code === "no_key") return "The server has no Anthropic API key yet. Add ANTHROPIC_API_KEY and restart.";
   if (code === "rate_limited") return "Too many requests. Wait a few minutes, then run it again.";
   if (code === "bad_request") return "The request was rejected. Shorten the product or buyer text and try again.";
   return "This step was interrupted. Run it again.";
