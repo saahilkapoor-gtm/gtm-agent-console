@@ -4,17 +4,23 @@ A prompt-chaining sales agent. You describe what you sell and who buys it, pick 
 
 ![Campaign view](docs/screenshots/campaign.png)
 
+**Walkthrough (demo mode, no API key):** build a campaign, then read the ranked accounts, emails and checks.
+
+![Demo mode walkthrough](docs/screenshots/demo.gif)
+
 Built with Next.js 14 (App Router), React 18, TypeScript, and the Anthropic API.
 
 ## Run it locally
 
-You need Node.js 18.17 or newer and an [Anthropic API key](https://console.anthropic.com/).
+You need Node.js 18.17 or newer. An [Anthropic API key](https://console.anthropic.com/) is optional.
+
+**Demo mode:** with no key, every step still runs and returns a sample built from templates and your inputs, labelled as demo output. No AI model is called. Add a key to get real drafts.
 
 ```bash
 git clone https://github.com/saahilkapoorr/gtm-agent-console.git
 cd gtm-agent-console
 npm install
-cp .env.example .env.local   # then put your key in ANTHROPIC_API_KEY
+cp .env.example .env.local   # optional: put your key in ANTHROPIC_API_KEY for real AI output
 npm run dev
 ```
 
@@ -22,7 +28,7 @@ Open http://localhost:3000.
 
 ## Deploy
 
-**Vercel:** import the repo, add `ANTHROPIC_API_KEY` under Environment Variables, deploy.
+**Vercel:** import the repo and deploy. Add `ANTHROPIC_API_KEY` under Environment Variables for real AI output.
 
 **Replit:** import the repo, add `ANTHROPIC_API_KEY` in Secrets, run `npm install && npm run build`, then use `npm run start` as the run command.
 
@@ -46,6 +52,7 @@ Each step receives the previous steps' output. Every prompt is viewable in the U
 app/api/run/route.ts        Streaming server route. Validates input, builds the prompt, calls Anthropic.
 app/page.tsx                App shell: sidebar, Campaign view and Pipeline view.
 lib/prompts.ts              The five prompts and the shared rules block.
+lib/demo.ts                 Templated output used when there is no API key.
 lib/playbooks.ts            Industry presets (tech, insurance, banking, services) and sample accounts.
 hooks/useCampaign.ts        All client state, the step runner, score parsing, local persistence.
 components/Sidebar.tsx      Navigation between Campaign and Pipeline.
@@ -80,7 +87,7 @@ components/PipelineBoard.tsx  KPI cards and a four-column status board.
 
 | Name | Required | Default |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Yes | none |
+| `ANTHROPIC_API_KEY` | No (demo mode without it) | none |
 | `ANTHROPIC_MODEL` | No | `claude-sonnet-5-5` |
 | `RATE_LIMIT_PER_10_MIN` | No | `20` |
 
