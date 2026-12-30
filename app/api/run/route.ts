@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { demoOutput } from "@/lib/demo";
 import { buildPrompt } from "@/lib/prompts";
 import { PLAYBOOK_KEYS } from "@/lib/playbooks";
 import type { PlaybookKey, RunInput } from "@/lib/types";
@@ -67,7 +68,6 @@ function parse(body: unknown): RunInput | null {
 
 export async function POST(req: Request) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) return fail(503, "no_key", "The server has no ANTHROPIC_API_KEY set.");
 
   const ip = (req.headers.get("x-forwarded-for") || "local").split(",")[0].trim();
   if (limited(ip)) return fail(429, "rate_limited", "Too many requests. Wait a few minutes and try again.");
@@ -79,6 +79,13 @@ export async function POST(req: Request) {
     input = null;
   }
   if (!input) return fail(400, "bad_request", "The request was not valid.");
+
+  // No key: serve a labelled, templated sample so the app still works end to end.
+  if (!apiKey) {
+    return new Response(demoOutput(input), {
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Demo-Mode": "1" },
+    });
+  }
 
   const client = new Anthropic({ apiKey });
   const model = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
