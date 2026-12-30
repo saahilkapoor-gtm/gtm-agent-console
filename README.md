@@ -1,5 +1,7 @@
 # GTM Agent Console
 
+**[Try the live demo](https://saahilkapoorr.github.io/demos/gtm-agent-console/)** (no login, made-up data, saved only in your browser)
+
 A prompt-chaining sales agent. You describe what you sell and who buys it, pick or add accounts, and press one button. The agent runs five steps and returns a target profile, a prospecting plan, a ranked account list, draft emails with a five-touch sequence, and a pre-send review. Nothing is sent anywhere.
 
 ![Campaign view](docs/screenshots/campaign.png)
