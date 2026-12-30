@@ -1,25 +1,25 @@
-/* Design: a calm app shell in white. Pale sidebar, hairline borders, soft panel shadows.
-   Serif is kept for the page title, step titles and big numbers. Navy accent, amber used only for the logo dot and caution. */
+/* Design: an outbound "dispatch desk". Deep pine masthead, lime signal colour, ink-ruled panels,
+   and the five agent steps laid out left to right. */
 :root {
-  --bg: #FFFFFF;
-  --side: #F7F8FA;
-  --ink: #12161D;
-  --muted: #5F6B7A;
-  --faint: #8C96A4;
-  --line: #E7E9ED;
-  --soft: #F6F7F9;
-  --accent: #1F3A5F;
-  --accent-hover: #2B4C7A;
+  --bg: #F1F3EC;
+  --side: #E8ECE1;
+  --ink: #101A14;
+  --muted: #53625A;
+  --faint: #7D8A82;
+  --line: #C9D1C2;
+  --soft: #EDF0E7;
+  --accent: #14513D;
+  --accent-hover: #0E3B2C;
   --accent-ink: #FFFFFF;
-  --accent-soft: #EBF0F6;
-  --mark-2: #E0902B;
+  --accent-soft: #E3F0C4;
+  --mark-2: #C8E64A;
   --warn: #8A5A00;
   --warn-soft: #FBF1DC;
   --bad: #B3261E;
   --bad-soft: #FBE8E6;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
-  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --shadow: none;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 html { color-scheme: light; }
@@ -217,4 +217,50 @@ pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--
   .tabpanel { padding: 22px 20px 24px; }
   .kpi b { font-size: 40px; }
 }
+
+/* dispatch desk layout */
+.app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+.side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px 40px; padding: 14px max(20px, calc((100% - 1160px) / 2)); background: var(--accent); border: 0; color: #fff; }
+.brand { padding: 0; }
+.brand strong { font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
+.brand span { color: var(--mark-2); }
+.side nav { display: flex; gap: 6px; }
+.navbtn { width: auto; padding: 8px 16px; border-radius: 4px; color: #D5E3DA; }
+.navbtn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.navbtn.on { background: var(--mark-2); color: var(--ink); border-color: var(--mark-2); }
+.side-note { margin: 0 0 0 auto; padding: 0; background: none; border: 0; color: #C4D6CB; font-size: 12.5px; text-align: right; }
+.side-note strong { color: #fff; font-size: 12.5px; }
+.mark circle { stroke: var(--mark-2); }
+.mark circle:last-child { stroke: none; }
+.topbar { position: static; max-width: 1160px; width: 100%; margin: 0 auto; padding: 44px 0 20px; background: none; backdrop-filter: none; border-bottom: 2px solid var(--ink); align-items: flex-end; }
+.topbar h1 { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; line-height: .95; }
+.content { max-width: 1160px; width: 100%; margin: 0 auto; padding: 28px 0 96px; }
+.grid2 { grid-template-columns: minmax(0, 1fr); }
+.panel { border-radius: 4px; border: 1.5px solid var(--ink); }
+.panel-head h2 { font-family: var(--font-display); font-size: 24px; letter-spacing: -0.02em; }
+.vsteps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.vstep { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding: 16px 14px; }
+.vstep + .vstep { border-left: 1px solid var(--line); }
+.vstep + .vstep::before { display: none; }
+.vstep.done { background: var(--accent-soft); }
+.vstep .dot, .btn, .btn.big, textarea, input[type=text], select, .seg button, .navbtn, .sel, .pill, .count, .kpi, .col, .kcard, .addform, .bar, .bar i { border-radius: 4px; }
+.seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
+.btn.primary { background: var(--ink); border-color: var(--ink); }
+.btn.primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.grow { flex: 0 1 320px; }
+.kpi { border: 1.5px solid var(--ink); }
+.kpi b { font-weight: 800; letter-spacing: -0.03em; }
+th { background: var(--ink); color: #fff; border-bottom: 0; }
+.tab[aria-selected="true"] { border-radius: 4px 4px 0 0; }
+.sdot.reply, .tdot.running { background: #C98A1B; }
+.bar i.mid { background: #9DB82F; }
+
+@media (max-width: 1240px) { .topbar, .content { padding-left: 20px; padding-right: 20px; } }
+@media (max-width: 800px) {
+  .vsteps { grid-template-columns: minmax(0, 1fr); }
+  .vstep + .vstep { border-left: 0; border-top: 1px solid var(--line); }
+  .side-note { display: none; }
+  .topbar h1 { font-size: 40px; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
