@@ -1,6 +1,6 @@
 # GTM Agent Console
 
-**[Try the live demo](https://saahilkapoorr.github.io/demos/gtm-agent-console/)** (no login, saved only in your browser)
+**[Try the live demo](https://saahilkapoor-gtm.github.io/demos/gtm-agent-console/)** (no login, saved only in your browser)
 
 The live demo is a single static page, [demo/index.html](demo/index.html). It walks you through setting up your own company and accounts, then builds everything from templates and fixed rules. No AI model is called. The Next.js app described below is the separate version that can use the Anthropic API.
 
@@ -21,7 +21,7 @@ You need Node.js 18.17 or newer. An [Anthropic API key](https://console.anthropi
 **Demo mode:** with no key, every step still runs and returns a sample built from templates and your inputs, labelled as demo output. No AI model is called. Add a key to get real drafts.
 
 ```bash
-git clone https://github.com/saahilkapoorr/gtm-agent-console.git
+git clone https://github.com/saahilkapoor-gtm/gtm-agent-console.git
 cd gtm-agent-console
 npm install
 cp .env.example .env.local   # optional: put your key in ANTHROPIC_API_KEY for real AI output
