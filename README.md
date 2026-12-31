@@ -4,13 +4,9 @@
 
 The live demo is a single static page, [demo/index.html](demo/index.html). It walks you through setting up your own company and accounts, then builds everything from templates and fixed rules. No AI model is called. The Next.js app described below is the separate version that can use the Anthropic API.
 
+![Screenshot of the live demo](https://saahilkapoor-gtm.github.io/images/gtm-agent-console-full.png)
+
 A prompt-chaining sales agent. You describe what you sell and who buys it, pick or add accounts, and press one button. The agent runs five steps and returns a target profile, a prospecting plan, a ranked account list, draft emails with a five-touch sequence, and a pre-send review. Nothing is sent anywhere.
-
-![Campaign view](docs/screenshots/campaign.png)
-
-**Walkthrough (demo mode, no API key):** build a campaign, then read the ranked accounts, emails and checks.
-
-![Demo mode walkthrough](docs/screenshots/demo.gif)
 
 Built with Next.js 14 (App Router), React 18, TypeScript, and the Anthropic API.
 
